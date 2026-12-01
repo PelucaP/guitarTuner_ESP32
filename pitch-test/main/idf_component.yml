@@ -1,0 +1,7 @@
+## IDF Component Manager Manifest File
+dependencies:
+  idf:
+    version: '>=5.3'
+  espressif/esp-dsp: "^1.5.0"
+  # Pinned: the flush callback uses LV_COLOR_FORMAT_I1 support from LVGL 9.2
+  lvgl/lvgl: "9.2.0"

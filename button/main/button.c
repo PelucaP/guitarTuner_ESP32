@@ -3,7 +3,7 @@
 #include "esp_log.h"
 #include "iot_button.h"
 
-#define BUTTON_GPIO         GPIO_NUM_4
+#define BUTTON_GPIO         GPIO_NUM_18
 /* Wiring: 3V3 -> button -> GPIO4, 10k from GPIO4 -> GND (idle LOW, press HIGH).
  * Button to GND with a pull-up instead? Set this to 0. */
 #define BUTTON_ACTIVE_LEVEL 1

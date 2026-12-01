@@ -1,0 +1,7 @@
+# ESP32-WROOM-32 (classic ESP32). Pinned here so a fresh clone builds for the right chip.
+CONFIG_IDF_TARGET="esp32"
+
+# LVGL: use the component Kconfig instead of a lv_conf.h
+CONFIG_LV_CONF_SKIP=y
+CONFIG_LV_USE_OBSERVER=y
+CONFIG_LV_USE_SYSMON=y
