@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="960" viewBox="0 0 1680 960">
+<rect width="1680" height="960" fill="#FFFFFF"/>
+<text x="44" y="52" font-family="DejaVu Sans" font-size="28" font-weight="bold" text-anchor="start" fill="#0D2E4A">Máquina de Estados Finitos (FSM) — tuner_fsm_task</text>
+<text x="44" y="82" font-family="DejaVu Sans" font-size="14.5" font-weight="normal" text-anchor="start" fill="#546E7A">Lazo reactivo implementado en tuner-ev2/main/main.c · Banda muerta ±3 cents · Protecciones de seguridad integradas</text>
+<circle cx="95" cy="290" r="16" fill="#1565C0" stroke="#0D47A1" stroke-width="2.5"/>
+<text x="95" y="330" font-family="DejaVu Sans" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#1565C0">Boot</text>
+<line x1="113" y1="290" x2="208.64" y2="290.0" stroke="#1565C0" stroke-width="2.6" stroke-linecap="round"/>
+<polygon points="218.0,290.0 207.4,295.6 207.4,284.4" fill="#1565C0"/>
+<rect x="220" y="210" width="320" height="160" rx="18" fill="#E3F2FD" stroke="#1565C0" stroke-width="3"/>
+<text x="380.0" y="250.62" font-family="DejaVu Sans" font-size="17" font-weight="bold" text-anchor="middle" fill="#1565C0">LISTEN (Armado)</text>
+<text x="380.0" y="276.38" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle" fill="#37474F">Adquiere q_pitch (Core 1)</text>
+<text x="380.0" y="297.38" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle" fill="#37474F">Resuelve objetivo (AUTO / MANUAL)</text>
+<text x="380.0" y="318.38" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle" fill="#37474F">Calcula err = 1200·log2(f / f_obj)</text>
+<text x="380.0" y="339.38" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle" fill="#37474F">Valida 3 frames estables (±15c)</text>
+<rect x="710" y="210" width="330" height="160" rx="18" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="3"/>
+<text x="875.0" y="250.62" font-family="DejaVu Sans" font-size="17" font-weight="bold" text-anchor="middle" fill="#6A1B9A">ACT (Actuación RMT)</text>
+<text x="875.0" y="276.38" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle" fill="#37474F">Calcula ráfaga proporcional acotada</text>
+<text x="875.0" y="297.38" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle" fill="#37474F">steps ∈ [16..400] (CW+ / CCW-)</text>
+<text x="875.0" y="318.38" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle" fill="#37474F">Envía comando a q_motor_cmd</text>
+<text x="875.0" y="339.38" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle" fill="#37474F">Espera MOTOR_DONE (timeout 5 s)</text>
+<rect x="1220" y="210" width="320" height="160" rx="18" fill="#FFF8E1" stroke="#EF6C00" stroke-width="3"/>
+<text x="1380.0" y="250.62" font-family="DejaVu Sans" font-size="17" font-weight="bold" text-anchor="middle" fill="#EF6C00">SETTLE (Asentamiento)</text>
+<text x="1380.0" y="276.38" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle" fill="#37474F">Actualiza accum_steps</text>
+<text x="1380.0" y="297.38" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle" fill="#37474F">Espera 300 ms de asentamiento</text>
+<text x="1380.0" y="318.38" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle" fill="#37474F">Descarta muestra obsoleta en q_pitch</text>
+<text x="1380.0" y="339.38" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle" fill="#37474F">Motor ya deshabilitado (nENBL HIGH)</text>
+<rect x="220" y="560" width="320" height="145" rx="18" fill="#E8F5E9" stroke="#1B5E20" stroke-width="3"/>
+<text x="380.0" y="593.12" font-family="DejaVu Sans" font-size="17" font-weight="bold" text-anchor="middle" fill="#1B5E20">IN_TUNE (Afinada)</text>
+<text x="380.0" y="618.88" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle" fill="#37474F">|cents| ≤ 3 (banda muerta)</text>
+<text x="380.0" y="639.88" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle" fill="#37474F">OLED muestra 'OK! AFINADA!'</text>
+<text x="380.0" y="660.88" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle" fill="#37474F">Motor en reposo (nENBL HIGH)</text>
+<text x="380.0" y="681.88" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle" fill="#37474F">Histéresis de salida: |cents| &gt; 5</text>
+<rect x="710" y="560" width="330" height="145" rx="18" fill="#ECEFF1" stroke="#546E7A" stroke-width="3"/>
+<text x="875.0" y="593.12" font-family="DejaVu Sans" font-size="17" font-weight="bold" text-anchor="middle" fill="#546E7A">HOLD (Pausa Segura)</text>
+<text x="875.0" y="618.88" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle" fill="#37474F">Motor desarmado (no gira en sala)</text>
+<text x="875.0" y="639.88" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle" fill="#37474F">Continúa mostrando Hz y cents</text>
+<text x="875.0" y="660.88" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle" fill="#37474F">Permite elegir cuerda y modo</text>
+<text x="875.0" y="681.88" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle" fill="#37474F">Alterna con doble click (GPIO4)</text>
+<rect x="1220" y="560" width="320" height="145" rx="18" fill="#FFEBEE" stroke="#C62828" stroke-width="3"/>
+<text x="1380.0" y="593.12" font-family="DejaVu Sans" font-size="17" font-weight="bold" text-anchor="middle" fill="#C62828">ERROR (Enclavamiento)</text>
+<text x="1380.0" y="618.88" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle" fill="#37474F">Bloquea actuación (nENBL HIGH)</text>
+<text x="1380.0" y="639.88" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle" fill="#37474F">Muestra causa en OLED + ESP_LOGE</text>
+<text x="1380.0" y="660.88" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle" fill="#37474F">Causas: &gt;200c · &gt;6400 pasos · timeout</text>
+<text x="1380.0" y="681.88" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle" fill="#37474F">Solo sale con reset explícito (2x click)</text>
+<line x1="540" y1="290" x2="698.64" y2="290.0" stroke="#6A1B9A" stroke-width="2.8" stroke-linecap="round"/>
+<polygon points="708.0,290.0 697.4,295.6 697.4,284.4" fill="#6A1B9A"/>
+<rect x="558.8" y="250.7" width="130.3" height="18.6" rx="5" fill="#FFFFFF" stroke="none" opacity="0.96"/>
+<text x="624" y="264.32" font-family="DejaVu Sans" font-size="12" font-weight="bold" text-anchor="middle" fill="#6A1B9A">3 frames estables</text>
+<rect x="561.3" y="271.1" width="125.4" height="17.8" rx="5" fill="#FFFFFF" stroke="none" opacity="0.96"/>
+<text x="624" y="284.14" font-family="DejaVu Sans" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#6A1B9A">3 &lt; |cents| ≤ 200</text>
+<line x1="1040" y1="290" x2="1208.64" y2="290.0" stroke="#EF6C00" stroke-width="2.8" stroke-linecap="round"/>
+<polygon points="1218.0,290.0 1207.4,295.6 1207.4,284.4" fill="#EF6C00"/>
+<rect x="1073.0" y="261.1" width="112.0" height="17.8" rx="5" fill="#FFFFFF" stroke="none" opacity="0.96"/>
+<text x="1129" y="274.14" font-family="DejaVu Sans" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#EF6C00">SYNC_MOTOR_DONE</text>
+<polyline points="1380,210 1380,145 380,145 380.0,199.0" fill="none" stroke="#1565C0" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="380.0,208.0 374.4,197.4 385.6,197.4" fill="#1565C0"/>
+<rect x="667.4" y="135.3" width="425.2" height="19.4" rx="5" fill="#FFFFFF" stroke="none" opacity="0.96"/>
+<text x="880" y="149.5" font-family="DejaVu Sans" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#1565C0">tras 300 ms + descarte de muestra obsoleta -&gt; nuevo ciclo</text>
+<line x1="320" y1="370" x2="320.0" y2="548.64" stroke="#1B5E20" stroke-width="2.6" stroke-linecap="round"/>
+<polygon points="320.0,558.0 314.4,547.4 325.6,547.4" fill="#1B5E20"/>
+<rect x="190.7" y="454.7" width="88.6" height="18.6" rx="5" fill="#FFFFFF" stroke="none" opacity="0.96"/>
+<text x="235" y="468.32" font-family="DejaVu Sans" font-size="12" font-weight="bold" text-anchor="middle" fill="#1B5E20">|cents| ≤ 3</text>
+<line x1="440" y1="560" x2="440.0" y2="381.36" stroke="#1565C0" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="440.0,372.0 445.6,382.6 434.4,382.6" fill="#1565C0"/>
+<rect x="487.3" y="443.1" width="85.4" height="17.8" rx="5" fill="#FFFFFF" stroke="none" opacity="0.96"/>
+<text x="530" y="456.14" font-family="DejaVu Sans" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1565C0">|cents| &gt; 5</text>
+<rect x="476.1" y="465.5" width="107.7" height="17.1" rx="5" fill="#FFFFFF" stroke="none" opacity="0.96"/>
+<text x="530" y="477.96" font-family="DejaVu Sans" font-size="11" font-weight="bold" text-anchor="middle" fill="#1565C0">o cambio cuerda</text>
+<path d="M 510 370 Q 620.0 495.0 751.5 554.2" fill="none" stroke="#546E7A" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="760.0,558.0 748.0,558.8 752.6,548.5" fill="#546E7A"/>
+<path d="M 820 560 Q 695.0 445.0 549.8 350.1" fill="none" stroke="#1565C0" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="542.0,345.0 554.0,346.1 547.8,355.5" fill="#1565C0"/>
+<rect x="597.0" y="471.1" width="156.1" height="17.8" rx="5" fill="#FFFFFF" stroke="none" opacity="0.96"/>
+<text x="675" y="484.14" font-family="DejaVu Sans" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#37474F">2x click (ARM / HOLD)</text>
+<polyline points="950,370 950,465 1280,465 1280.0,549.0" fill="none" stroke="#C62828" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1280.0,558.0 1274.4,547.4 1285.6,547.4" fill="#C62828"/>
+<rect x="1045.6" y="456.1" width="138.7" height="17.8" rx="5" fill="#FFFFFF" stroke="none" opacity="0.96"/>
+<text x="1115" y="469.14" font-family="DejaVu Sans" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#C62828">timeout motor &gt; 5 s</text>
+<polyline points="490,370 490,415 1380,415 1380.0,549.0" fill="none" stroke="#C62828" stroke-width="2.4" stroke-dasharray="7 5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1380.0,558.0 1374.4,547.4 1385.6,547.4" fill="#C62828"/>
+<rect x="875.6" y="406.1" width="338.8" height="17.8" rx="5" fill="#FFFFFF" stroke="none" opacity="0.96"/>
+<text x="1045" y="419.14" font-family="DejaVu Sans" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#C62828">|cents| &gt; 200 (MANUAL, 3x)  o  |acc| &gt; 6400 pasos</text>
+<polyline points="1380,705 1380,765 150,765 150,330 209.0,330.0" fill="none" stroke="#1565C0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="218.0,330.0 207.4,335.6 207.4,324.4" fill="#1565C0"/>
+<rect x="562.9" y="755.3" width="454.2" height="19.4" rx="5" fill="#FFFFFF" stroke="none" opacity="0.96"/>
+<text x="790" y="769.5" font-family="DejaVu Sans" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#1565C0">2x click: reset manual (limpia accum_steps y error) -&gt; LISTEN</text>
+<rect x="45" y="815" width="1590" height="66" rx="10" fill="#F5F7FA" stroke="#B0BEC5" stroke-width="1.5"/>
+<text x="68" y="842" font-family="DejaVu Sans" font-size="13.5" font-weight="bold" text-anchor="start" fill="#263238">Nota de diseño (EV2 -&gt; EV Final): En EV2 el signo CW/CCW es fijo en banco; en EV Final se inserta el estado PROBE</text>
+<text x="68" y="865" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="start" fill="#455A64">entre LISTEN y ACT para sondear 64-&gt;128-&gt;256 pasos con precarga (~40 pasos contra backlash) y medir sentido + ganancia K reales.</text>
+<rect x="45" y="902" width="24" height="16" rx="4" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.8"/>
+<text x="77" y="915" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="start" fill="#37474F">Adquisición / Decisión</text>
+<rect x="300" y="902" width="24" height="16" rx="4" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.8"/>
+<text x="332" y="915" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="start" fill="#37474F">Actuación RMT</text>
+<rect x="555" y="902" width="24" height="16" rx="4" fill="#FFF8E1" stroke="#EF6C00" stroke-width="1.8"/>
+<text x="587" y="915" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="start" fill="#37474F">Espera / Filtro</text>
+<rect x="810" y="902" width="24" height="16" rx="4" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.8"/>
+<text x="842" y="915" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="start" fill="#37474F">Objetivo logrado</text>
+<rect x="1065" y="902" width="24" height="16" rx="4" fill="#ECEFF1" stroke="#546E7A" stroke-width="1.8"/>
+<text x="1097" y="915" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="start" fill="#37474F">Pausa segura</text>
+<rect x="1320" y="902" width="24" height="16" rx="4" fill="#FFEBEE" stroke="#C62828" stroke-width="1.8"/>
+<text x="1352" y="915" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="start" fill="#37474F">Enclavamiento seguridad</text>
+</svg>

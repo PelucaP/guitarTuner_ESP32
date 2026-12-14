@@ -1,50 +1,57 @@
-# Afinador de guitarra - Grupo 6
-# ESP32-S3-DevKitC-1 + DRV8825 + NEMA-17 + INMP441 + piezo (solo vibracion) + 6 pulsadores
-# Fuentes y justificacion de cada valor: ver README.md
-# Generar:  wireviz afinador_wiring.yml      (labels solo ASCII: graphviz no acepta otra cosa)
+# Afinador de guitarra automatico - EV2 (Grupo 6)
+# Hardware real consolidado (tuner-ev2/main/board_pins.h):
+#   ESP32-WROOM-32 + MAX4466 + DRV8825 (1/16) + NEMA-17 17HS4401S + OLED SSD1306 + Pulsador
+#
+# Generar:  wireviz afinador_wiring.yml      (labels solo ASCII para compatibilidad con graphviz)
+# Nota:     F1 (2 A) y D1 (SS34) estan planificados para EV Final; en EV2 se usa C2 100uF en VMOT.
 
 metadata:
-  title: Afinador de guitarra automatico - cableado
-  project: Grupo 6 / Programacion de Sistemas Embebidos
-  notes: ESP32-S3-DevKitC-1 + DRV8825 a 1/16 + NEMA-17 17HS4401S
+  title: Afinador de guitarra automatico - Cableado EV2
+  project: Grupo 6 / Programacion de Sistemas Embebidos (2-2026)
+  notes: ESP32-WROOM-32 + MAX4466 + DRV8825 (1/16, Vref=0.50V) + NEMA-17 + SSD1306 + Pulsador GPIO4
 
 connectors:
   ESP32:
-    type: ESP32-S3-DevKitC-1
-    subtype: 2 x 22 pines - J1 izquierda, J3 derecha
+    type: ESP32-WROOM-32 DevKit
+    subtype: 3V3 logica (USB 5V) - sin pines de strapping
     pinlabels: [
-      "J1-1  3V3",
-      "J1-2  3V3",
-      "J1-22 GND",
-      "J3-1  GND",
-      "J1-4  G4  BTN1",
-      "J1-5  G5  BTN2",
-      "J1-6  G6  BTN3",
-      "J1-7  G7  BTN4",
-      "J1-8  G15 BTN5",
-      "J1-9  G16 BTN6",
-      "J1-10 G17 I2S_BCLK",
-      "J1-11 G18 I2S_WS",
-      "J1-12 G8  I2S_SD",
-      "J1-15 G9  STEP",
-      "J1-16 G10 DIR",
-      "J1-17 G11 ENABLE",
-      "J1-18 G12 nFAULT",
-      "J3-4  G1  ADC1_CH0",
-      "J3-18 G21 LED_OK",
-      "J3-21 GND",
+      "3V3",
+      "GND logica",
+      "GND estrella",
+      "GPIO34 ADC1_CH6",
+      "GPIO4  BTN",
+      "GPIO21 I2C_SDA",
+      "GPIO22 I2C_SCL",
+      "GPIO18 STEP_RMT",
+      "GPIO19 DIR",
+      "GPIO23 nENBL",
     ]
+
+  MAX4466:
+    type: Microfono electret MAX4466
+    subtype: Preamplificador analogico 3V3 - salida centrada en Vcc/2
+    pinlabels: ["VCC (3V3)", "GND", "OUT"]
+
+  OLED:
+    type: OLED SSD1306 128x64
+    subtype: I2C0 400 kHz - addr 0x3C (LVGL 9.2)
+    pinlabels: ["VCC (3V3)", "GND", "SDA", "SCL"]
+
+  BTN_MOD:
+    type: Pulsador tactil 6x6 mm + R 10k pull-down
+    subtype: Activo en ALTO (3V3 -> BTN -> GPIO4; 10k -> GND)
+    pinlabels: ["3V3", "SIG (GPIO4)", "GND (via 10k)"]
 
   DRV8825:
     type: Pololu DRV8825 carrier
-    subtype: 16 pines - VMOT 8.2 a 45 V - Rsense 0.1 ohm
+    subtype: 16 pines - VMOT 12V - Rsense 0.1 ohm - Vref 0.50V (1.0 A/fase)
     pinlabels: [
-      "ENABLE (bajo = on)",
+      "nENBL (bajo=on)",
       "M0",
       "M1",
       "M2",
-      "RESET",
-      "SLEEP",
+      "nRESET",
+      "nSLEEP",
       "STEP",
       "DIR",
       "VMOT",
@@ -53,174 +60,126 @@ connectors:
       "B1",
       "A1",
       "A2",
-      "FAULT (bajo)",
-      "GND potencia",
+      "nFAULT (libre)",
+      "GND logica",
     ]
 
   NEMA17:
     type: 17HS4401S bipolar 4 hilos
-    subtype: 1.7 A - 1.5 ohm - 2.8 mH - 43 N.cm
+    subtype: 1.7 A nom (limitado 1.0 A) - 1.5 ohm - 2.8 mH - 43 N.cm
     pinlabels: ["Negro  A+", "Verde  A-", "Rojo  B+", "Azul  B-"]
-
-  INMP441:
-    type: Microfono I2S 24 bits
-    subtype: VDD 1.62 a 3.63 V - SCK 0.5 a 3.2 MHz
-    pinlabels: ["VDD", "GND", "L/R", "SCK", "WS", "SD"]
-
-  PIEZO:
-    type: Disco piezo 27 mm
-    pinlabels: ["PZ+ rojo", "PZ- negro"]
-
-  PIEZO_COND:
-    type: Acondicionamiento piezo
-    subtype: 1M a 1.65 V - 4k7 serie - 100 nF - BAT54S
-    pinlabels: ["PZ+", "PZ-", "VCC", "GND", "ADC_OUT"]
-
-  BOTONERA:
-    type: 6 pulsadores 6x6 mm
-    subtype: header 1x8
-    pinlabels: ["BTN1", "BTN2", "BTN3", "BTN4", "BTN5", "BTN6", "GND", "GND"]
-
-  LED_OK:
-    type: LED verde 3 mm + R 330 ohm
-    pinlabels: ["A anodo", "K catodo"]
 
   PSU_12V:
     type: Fuente externa 12 V / 2 A
+    subtype: Exclusiva para motor (aislada de la logica 5V/3V3)
     pinlabels: ["+12V", "GND"]
 
-  F1:
-    type: Fusible 2 A temporizado 5x20
-    pinlabels: ["IN", "OUT"]
-
-  D1:
-    type: SS34 Schottky 3 A / 40 V
-    pinlabels: ["A +12V", "K VMOT"]
+  PROT_EVF:
+    type: "Proteccion 12V (EV Final - F1 2A T + D1 SS34)"
+    subtype: "En EV2 puenteado directo a VMOT; obligatorio para EV Final"
+    pinlabels: ["IN +12V", "OUT VMOT"]
 
   CAP_VMOT:
-    type: C2 100uF/35V + C1 470uF/35V + 100nF/50V
-    subtype: junto a VMOT, menos de 1 cm
+    type: C2 100 uF / 35 V electrolitico
+    subtype: Montado a < 1 cm de VMOT y GND potencia
     pinlabels: ["+", "-"]
 
 cables:
+  W_MIC:
+    wirecount: 3
+    colors: [RD, BK, VT]
+    length: 0.15
+  W_OLED:
+    wirecount: 4
+    colors: [RD, BK, BU, YE]
+    length: 0.15
   W_BTN:
-    wirecount: 8
-    colors: [BN, RD, OG, YE, GN, BU, BK, BK]
-    length: 0.25
-  W_I2S:
-    wirecount: 6
-    colors: [RD, BK, BK, OG, YE, GN]
+    wirecount: 3
+    colors: [RD, OG, BK]
     length: 0.15
   W_CTRL:
-    wirecount: 4
-    colors: [OG, YE, VT, BU]
+    wirecount: 3
+    colors: [OG, YE, GN]
     length: 0.15
   W_CFG:
     wirecount: 5
     colors: [RD, RD, RD, BK, BK]
     length: 0.10
+  W_GND_STAR:
+    wirecount: 2
+    colors: [BK, BK]
+    length: 0.15
   W_MOT:
     wirecount: 4
     colors: [BK, GN, RD, BU]
     length: 0.30
-  W_PIEZO:
-    wirecount: 2
-    colors: [RD, BK]
-    length: 0.20
-  W_PADC:
-    wirecount: 3
-    colors: [RD, BK, VT]
-    length: 0.20
-  W_PGND:
-    wirecount: 1
-    colors: [BK]
-    length: 0.20
   W_12V_A:
     wirecount: 1
     colors: [RD]
-    length: 0.10
+    length: 0.15
   W_12V_B:
     wirecount: 1
     colors: [RD]
-    length: 0.10
-  W_12V_C:
-    wirecount: 1
-    colors: [RD]
     length: 0.15
-  W_12V_D:
+  W_12V_GND:
     wirecount: 1
     colors: [BK]
-    length: 0.15
+    length: 0.20
   W_CAP:
     wirecount: 2
     colors: [RD, BK]
     length: 0.05
-  W_LED:
-    wirecount: 2
-    colors: [RD, BK]
-    length: 0.15
 
 connections:
-  # --- 6 pulsadores: GPIO a botonera, comun a GND (pull-up interno + 100 nF) ---
+  # --- MAX4466: 3V3, GND, OUT -> GPIO34 (ADC1_CH6, 20 kHz DMA) ---
   -
-    - ESP32: [5, 6, 7, 8, 9, 10, 3, 4]
-    - W_BTN: [1, 2, 3, 4, 5, 6, 7, 8]
-    - BOTONERA: [1, 2, 3, 4, 5, 6, 7, 8]
+    - ESP32: [1, 2, 4]
+    - W_MIC: [1, 2, 3]
+    - MAX4466: [1, 2, 3]
 
-  # --- INMP441: 3V3, GND, L/R a GND (canal izquierdo), BCLK, WS, SD ---
-  # SCK = 64 x 16 kHz = 1.024 MHz; SD lleva 100k a GND junto al modulo
+  # --- OLED SSD1306: 3V3, GND, SDA (GPIO21), SCL (GPIO22) ---
   -
-    - ESP32: [1, 3, 4, 11, 12, 13]
-    - W_I2S: [1, 2, 3, 4, 5, 6]
-    - INMP441: [1, 2, 3, 4, 5, 6]
+    - ESP32: [1, 2, 6, 7]
+    - W_OLED: [1, 2, 3, 4]
+    - OLED: [1, 2, 3, 4]
 
-  # --- Control del driver: STEP, DIR, ENABLE, nFAULT ---
+  # --- Pulsador tactil: 3V3 -> BTN -> GPIO4, 10k pull-down -> GND ---
   -
-    - ESP32: [14, 15, 16, 17]
-    - W_CTRL: [1, 2, 3, 4]
-    - DRV8825: [7, 8, 1, 15]
+    - ESP32: [1, 5, 2]
+    - W_BTN: [1, 2, 3]
+    - BTN_MOD: [1, 2, 3]
 
-  # --- Configuracion: 1/16 = M2 alto, M0 y M1 bajos; RESET y SLEEP a 3V3 ---
+  # --- Control DRV8825: STEP (GPIO18 RMT), DIR (GPIO19), nENBL (GPIO23) ---
   -
-    - ESP32: [1, 1, 1, 3, 3]
+    - ESP32: [8, 9, 10]
+    - W_CTRL: [1, 2, 3]
+    - DRV8825: [7, 8, 1]
+
+  # --- Micropaso 1/16 (M2=3V3, M0=M1=GND) + nRESET/nSLEEP a 3V3 ---
+  -
+    - ESP32: [1, 1, 1, 2, 2]
     - W_CFG: [1, 2, 3, 4, 5]
     - DRV8825: [4, 5, 6, 2, 3]
 
-  # --- Potencia 12 V: fuente, fusible, diodo, VMOT ---
-  - [PSU_12V: 1, W_12V_A: 1, F1: 1]
-  - [F1: 2, W_12V_B: 1, D1: 1]
-  - [D1: 2, W_12V_C: 1, DRV8825: 9]
-  - [PSU_12V: 2, W_12V_D: 1, DRV8825: 10]
+  # --- Tierra comun en estrella: ESP32 GND <-> DRV8825 GND logica y potencia ---
+  -
+    - ESP32: [3, 3]
+    - W_GND_STAR: [1, 2]
+    - DRV8825: [16, 10]
 
-  # --- Capacitores en paralelo con VMOT y GND ---
+  # --- Potencia 12 V: fuente -> proteccion (EV Final) -> VMOT ---
+  - [PSU_12V: 1, W_12V_A: 1, PROT_EVF: 1]
+  - [PROT_EVF: 2, W_12V_B: 1, DRV8825: 9]
+  - [PSU_12V: 2, W_12V_GND: 1, DRV8825: 10]
+
+  # --- Capacitor de desacoplo 100 uF/35 V pegado a VMOT / GND potencia ---
   -
     - CAP_VMOT: [1, 2]
     - W_CAP: [1, 2]
     - DRV8825: [9, 10]
 
-  # --- Bobinas: par A negro/verde, par B rojo/azul ---
+  # --- Bobinas motor NEMA-17: par A negro/verde, par B rojo/azul ---
   -
     - DRV8825: [13, 14, 12, 11]
     - W_MOT: [1, 2, 3, 4]
     - NEMA17: [1, 2, 3, 4]
-
-  # --- Piezo: disco al acondicionamiento (solo proteccion) ---
-  -
-    - PIEZO: [1, 2]
-    - W_PIEZO: [1, 2]
-    - PIEZO_COND: [1, 2]
-
-  # --- Acondicionamiento: 3V3, GND analogica, ADC1_CH0 ---
-  -
-    - PIEZO_COND: [3, 4, 5]
-    - W_PADC: [1, 2, 3]
-    - ESP32: [1, 4, 18]
-
-  # --- PZ- al mismo nodo de GND analogica ---
-  - [PIEZO_COND: 2, W_PGND: 1, ESP32: 4]
-
-  # --- LED de estado ---
-  -
-    - ESP32: [19, 20]
-    - W_LED: [1, 2]
-    - LED_OK: [1, 2]

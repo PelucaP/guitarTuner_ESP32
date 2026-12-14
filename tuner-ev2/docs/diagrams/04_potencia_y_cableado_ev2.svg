@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="960" viewBox="0 0 1680 960">
+<rect width="1680" height="960" fill="#FFFFFF"/>
+<text x="44" y="52" font-family="DejaVu Sans" font-size="28" font-weight="bold" text-anchor="start" fill="#0D2E4A">Esquema de Potencia, Tierras y Cableado — EV2</text>
+<text x="44" y="82" font-family="DejaVu Sans" font-size="14.5" font-weight="normal" text-anchor="start" fill="#546E7A">Dos fuentes separadas con tierra común en estrella · Pinout sin colisiones en ESP32-WROOM-32 + DRV8825 + MAX4466 + SSD1306</text>
+<rect x="45" y="118" width="1590" height="290" rx="16" fill="#FFFBF5" stroke="#E65100" stroke-width="2.4"/>
+<rect x="70" y="134" width="420" height="30" rx="15.0" fill="#FFF3E0" stroke="#E65100" stroke-width="1.6"/>
+<text x="280.0" y="153.375" font-family="DejaVu Sans" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#E65100">ETAPA DE POTENCIA — 12 V / 2 A (Aislada del MCU)</text>
+<rect x="75" y="195" width="220" height="115" rx="12" fill="#FFF3E0" stroke="#E65100" stroke-width="2.2"/>
+<text x="185.0" y="227.4" font-family="DejaVu Sans" font-size="15" font-weight="bold" text-anchor="middle" fill="#E65100">Fuente 12 V / 2 A</text>
+<text x="185.0" y="250.54" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="middle" fill="#37474F">Salida DC regulada</text>
+<text x="185.0" y="268.53999999999996" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="middle" fill="#37474F">Margen &gt; 7× sobre</text>
+<text x="185.0" y="286.53999999999996" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="middle" fill="#37474F">consumo motor (~0,26 A)</text>
+<rect x="365" y="195" width="250" height="115" rx="12" fill="#FAFAFA" stroke="#78909C" stroke-width="2.2" stroke-dasharray="7 5"/>
+<text x="490.0" y="227.04" font-family="DejaVu Sans" font-size="14" font-weight="bold" text-anchor="middle" fill="#78909C">Protección 12 V (EV Final)</text>
+<text x="490.0" y="250.04" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="middle" fill="#546E7A">F1: Fusible 2 A temporizado</text>
+<text x="490.0" y="268.03999999999996" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="middle" fill="#546E7A">D1: Schottky SS34 (polaridad)</text>
+<text x="490.0" y="286.03999999999996" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="middle" fill="#546E7A">Borneras potencia (sin protoboard)</text>
+<rect x="685" y="195" width="210" height="115" rx="12" fill="#FFF3E0" stroke="#D84315" stroke-width="2.2"/>
+<text x="790.0" y="227.22" font-family="DejaVu Sans" font-size="14.5" font-weight="bold" text-anchor="middle" fill="#D84315">Desacoplo VMOT</text>
+<text x="790.0" y="250.29" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="middle" fill="#37474F">C2: 100 µF / 35 V</text>
+<text x="790.0" y="268.28999999999996" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="middle" fill="#37474F">Montado a &lt; 1 cm</text>
+<text x="790.0" y="286.28999999999996" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="middle" fill="#37474F">de VMOT y GND pot.</text>
+<rect x="970" y="180" width="305" height="165" rx="12" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="2.2"/>
+<text x="1122.5" y="226.4" font-family="DejaVu Sans" font-size="15" font-weight="bold" text-anchor="middle" fill="#6A1B9A">Driver DRV8825 (Carrier)</text>
+<text x="1122.5" y="250.32" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="middle" fill="#37474F">VMOT = 12 V · Vref = 0,50 V (I = 1,0 A)</text>
+<text x="1122.5" y="269.32" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="middle" fill="#37474F">M2=3V3, M0=M1=GND -&gt; 1/16 micropaso</text>
+<text x="1122.5" y="288.32" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="middle" fill="#37474F">nRESET + nSLEEP puenteados a 3V3</text>
+<text x="1122.5" y="307.32" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="middle" fill="#37474F">STEP=IO18 · DIR=IO19 · nENBL=IO23</text>
+<rect x="1355" y="180" width="250" height="165" rx="12" fill="#FCE4EC" stroke="#AD1457" stroke-width="2.2"/>
+<text x="1480.0" y="226.22" font-family="DejaVu Sans" font-size="14.5" font-weight="bold" text-anchor="middle" fill="#AD1457">NEMA-17 17HS4401S</text>
+<text x="1480.0" y="250.07" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="middle" fill="#37474F">Bobina A: A1 / A2 (1,5 Ω)</text>
+<text x="1480.0" y="269.07" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="middle" fill="#37474F">Bobina B: B1 / B2 (1,5 Ω)</text>
+<text x="1480.0" y="288.07" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="middle" fill="#37474F">1,7 A nom. -&gt; limitado a 1,0 A</text>
+<text x="1480.0" y="307.07" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="middle" fill="#37474F">NO desconectar con VMOT ON</text>
+<line x1="295" y1="238" x2="353.64" y2="238.0" stroke="#D84315" stroke-width="2.8" stroke-linecap="round"/>
+<polygon points="363.0,238.0 352.4,243.6 352.4,232.4" fill="#D84315"/>
+<rect x="307.1" y="211.5" width="43.9" height="17.1" rx="5" fill="#FFFFFF" stroke="none" opacity="0.96"/>
+<text x="329" y="223.96" font-family="DejaVu Sans" font-size="11" font-weight="bold" text-anchor="middle" fill="#D84315">+12 V</text>
+<line x1="615" y1="238" x2="673.64" y2="238.0" stroke="#D84315" stroke-width="2.8" stroke-linecap="round"/>
+<polygon points="683.0,238.0 672.4,243.6 672.4,232.4" fill="#D84315"/>
+<line x1="895" y1="238" x2="958.64" y2="238.0" stroke="#D84315" stroke-width="2.8" stroke-linecap="round"/>
+<polygon points="968.0,238.0 957.4,243.6 957.4,232.4" fill="#D84315"/>
+<rect x="913.2" y="211.5" width="37.5" height="17.1" rx="5" fill="#FFFFFF" stroke="none" opacity="0.96"/>
+<text x="932" y="223.96" font-family="DejaVu Sans" font-size="11" font-weight="bold" text-anchor="middle" fill="#D84315">VMOT</text>
+<line x1="1275" y1="262" x2="1343.64" y2="262.0" stroke="#AD1457" stroke-width="2.8" stroke-linecap="round"/>
+<polygon points="1353.0,262.0 1342.4,267.6 1342.4,256.4" fill="#AD1457"/>
+<rect x="1285.7" y="231.5" width="56.7" height="17.1" rx="5" fill="#FFFFFF" stroke="none" opacity="0.96"/>
+<text x="1314" y="243.96" font-family="DejaVu Sans" font-size="11" font-weight="bold" text-anchor="middle" fill="#AD1457">4 hilos</text>
+<polyline points="185,310 185,368 1120,368 1120,345" fill="none" stroke="#263238" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="790" y1="310" x2="790" y2="368" stroke="#263238" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="790" cy="368" r="5.5" fill="#263238" stroke="#263238" stroke-width="1"/>
+<circle cx="1120" cy="368" r="6.5" fill="#263238" stroke="#263238" stroke-width="1"/>
+<rect x="227.9" y="382.7" width="514.2" height="18.6" rx="5" fill="#FFFBF5" stroke="none" opacity="0.96"/>
+<text x="485" y="396.32" font-family="DejaVu Sans" font-size="12" font-weight="bold" text-anchor="middle" fill="#263238">GND POTENCIA -&gt; PUNTO ESTRELLA (retornos de 12 V y lógica se unen aquí)</text>
+<rect x="45" y="445" width="1590" height="360" rx="16" fill="#F8FBFF" stroke="#1565C0" stroke-width="2.4"/>
+<rect x="70" y="461" width="430" height="30" rx="15.0" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.6"/>
+<text x="285.0" y="480.375" font-family="DejaVu Sans" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#1565C0">ETAPA LÓGICA — 5 V USB -&gt; 3,3 V (ESP32-WROOM-32)</text>
+<rect x="75" y="515" width="330" height="115" rx="12" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2.2"/>
+<text x="240.0" y="547.22" font-family="DejaVu Sans" font-size="14.5" font-weight="bold" text-anchor="middle" fill="#2E7D32">MAX4466 (Micrófono Analógico)</text>
+<text x="240.0" y="570.29" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="middle" fill="#37474F">VCC -&gt; 3,3 V (nunca 5 V) · GND -&gt; GND</text>
+<text x="240.0" y="588.29" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="middle" fill="#37474F">OUT -&gt; GPIO34 (ADC1_CH6, solo entrada)</text>
+<text x="240.0" y="606.29" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="middle" fill="#37474F">Salida en reposo ≈ 1,65 V (eFuse cali)</text>
+<rect x="75" y="660" width="330" height="115" rx="12" fill="#ECEFF1" stroke="#455A64" stroke-width="2.2"/>
+<text x="240.0" y="692.22" font-family="DejaVu Sans" font-size="14.5" font-weight="bold" text-anchor="middle" fill="#455A64">Pulsador Táctil (GPIO4)</text>
+<text x="240.0" y="715.29" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="middle" fill="#37474F">3,3 V -&gt; Pulsador -&gt; GPIO4</text>
+<text x="240.0" y="733.29" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="middle" fill="#37474F">Resistencia pull-down 10 kΩ -&gt; GND</text>
+<text x="240.0" y="751.29" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="middle" fill="#37474F">Reposo LOW · Presionado HIGH</text>
+<rect x="555" y="515" width="460" height="260" rx="12" fill="#E3F2FD" stroke="#1565C0" stroke-width="2.2"/>
+<text x="785.0" y="570.26" font-family="DejaVu Sans" font-size="16" font-weight="bold" text-anchor="middle" fill="#1565C0">ESP32-WROOM-32 DevKit</text>
+<text x="785.0" y="596.66" font-family="DejaVu Sans" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#37474F">Alimentación: USB 5 V -&gt; LDO interno 3,3 V</text>
+<text x="785.0" y="618.66" font-family="DejaVu Sans" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#37474F">GPIO34 (ADC1_CH6) &lt;- MAX4466 OUT</text>
+<text x="785.0" y="640.66" font-family="DejaVu Sans" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#37474F">GPIO4             &lt;- Pulsador (10 kΩ PD)</text>
+<text x="785.0" y="662.66" font-family="DejaVu Sans" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#37474F">GPIO21 / GPIO22   &lt;-&gt; SSD1306 (SDA / SCL)</text>
+<text x="785.0" y="684.66" font-family="DejaVu Sans" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#37474F">GPIO18 / GPIO19   -&gt; DRV8825 (STEP / DIR)</text>
+<text x="785.0" y="706.66" font-family="DejaVu Sans" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#37474F">GPIO23            -&gt; DRV8825 (nENBL)</text>
+<text x="785.0" y="728.66" font-family="DejaVu Sans" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#37474F">Pines evitados: GPIO0, 2, 5, 12, 15 (strapping)</text>
+<rect x="1165" y="515" width="440" height="115" rx="12" fill="#ECEFF1" stroke="#455A64" stroke-width="2.2"/>
+<text x="1385.0" y="547.22" font-family="DejaVu Sans" font-size="14.5" font-weight="bold" text-anchor="middle" fill="#455A64">OLED SSD1306 128×64 (I²C0)</text>
+<text x="1385.0" y="570.29" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="middle" fill="#37474F">VCC -&gt; 3,3 V · GND -&gt; GND</text>
+<text x="1385.0" y="588.29" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="middle" fill="#37474F">SDA -&gt; GPIO21 · SCL -&gt; GPIO22 (400 kHz)</text>
+<text x="1385.0" y="606.29" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="middle" fill="#37474F">Pull-ups internos habilitados · addr 0x3C</text>
+<rect x="1165" y="660" width="440" height="115" rx="12" fill="#FFF3E0" stroke="#E65100" stroke-width="2.2"/>
+<text x="1385.0" y="692.22" font-family="DejaVu Sans" font-size="14.5" font-weight="bold" text-anchor="middle" fill="#E65100">USB PC / Power Bank (5 V)</text>
+<text x="1385.0" y="715.29" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="middle" fill="#37474F">Alimentación lógica (~100 mA típicos)</text>
+<text x="1385.0" y="733.29" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="middle" fill="#37474F">Consola UART0 (115200 bps): logs FSM/DSP</text>
+<text x="1385.0" y="751.29" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="middle" fill="#37474F">Flasheo vía idf.py flash monitor</text>
+<line x1="405" y1="572" x2="543.64" y2="572.0" stroke="#2E7D32" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="553.0,572.0 542.4,577.6 542.4,566.4" fill="#2E7D32"/>
+<rect x="454.0" y="544.1" width="52.0" height="17.8" rx="5" fill="#FFFFFF" stroke="none" opacity="0.96"/>
+<text x="480" y="557.14" font-family="DejaVu Sans" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#2E7D32">GPIO34</text>
+<line x1="405" y1="717" x2="543.64" y2="717.0" stroke="#455A64" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="553.0,717.0 542.4,722.6 542.4,711.4" fill="#455A64"/>
+<rect x="457.3" y="689.1" width="45.3" height="17.8" rx="5" fill="#FFFFFF" stroke="none" opacity="0.96"/>
+<text x="480" y="702.14" font-family="DejaVu Sans" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#455A64">GPIO4</text>
+<line x1="1023.58" y1="572.0" x2="1154.42" y2="572.0" stroke="#455A64" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="1163.0,572.0 1153.3,577.2 1153.3,566.8" fill="#455A64"/>
+<polygon points="1015.0,572.0 1024.7,566.8 1024.7,577.2" fill="#455A64"/>
+<rect x="1053.0" y="543.1" width="72.0" height="17.8" rx="5" fill="#FFFFFF" stroke="none" opacity="0.96"/>
+<text x="1089" y="556.14" font-family="DejaVu Sans" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#455A64">SDA / SCL</text>
+<line x1="1023.58" y1="717.0" x2="1154.42" y2="717.0" stroke="#E65100" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="1163.0,717.0 1153.3,722.2 1153.3,711.8" fill="#E65100"/>
+<polygon points="1015.0,717.0 1024.7,711.8 1024.7,722.2" fill="#E65100"/>
+<rect x="1041.5" y="688.5" width="94.9" height="17.1" rx="5" fill="#FFFFFF" stroke="none" opacity="0.96"/>
+<text x="1089" y="700.96" font-family="DejaVu Sans" font-size="11" font-weight="bold" text-anchor="middle" fill="#E65100">USB 5V / UART</text>
+<polyline points="740,515 740,426 1055,426 1055.0,356.0" fill="none" stroke="#6A1B9A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1055.0,347.0 1060.6,357.6 1049.4,357.6" fill="#6A1B9A"/>
+<rect x="756.8" y="417.3" width="282.3" height="17.4" rx="5" fill="#FFFFFF" stroke="none" opacity="0.96"/>
+<text x="898" y="430.032" font-family="DejaVu Sans" font-size="11.2" font-weight="bold" text-anchor="middle" fill="#6A1B9A">IO18 STEP · IO19 DIR · IO23 nENBL (3,3 V)</text>
+<polyline points="880,515 880,480 1120,480 1120.0,383.0" fill="none" stroke="#263238" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1120.0,374.0 1125.6,384.6 1114.4,384.6" fill="#263238"/>
+<rect x="1084.0" y="455.1" width="72.0" height="17.8" rx="5" fill="#F8FBFF" stroke="none" opacity="0.96"/>
+<text x="1120" y="468.14" font-family="DejaVu Sans" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#263238">GND común</text>
+<rect x="45" y="830" width="1590" height="56" rx="10" fill="#FFEBEE" stroke="#C62828" stroke-width="1.8"/>
+<text x="68" y="864" font-family="DejaVu Sans" font-size="13" font-weight="bold" text-anchor="start" fill="#B71C1C">Reglas críticas: (1) Ajustar Vref = 0,50 V ANTES de conectar motor · (2) Unir GND de 12 V y ESP32 siempre · (3) Nunca desconectar motor energizado · (4) Nunca aplicar 12 V al ESP32.</text>
+<rect x="45" y="904" width="24" height="16" rx="4" fill="#FFF3E0" stroke="#E65100" stroke-width="1.8"/>
+<text x="77" y="917" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="start" fill="#37474F">Alimentación</text>
+<rect x="269" y="904" width="24" height="16" rx="4" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="1.8"/>
+<text x="301" y="917" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="start" fill="#37474F">Driver DRV8825</text>
+<rect x="493" y="904" width="24" height="16" rx="4" fill="#FCE4EC" stroke="#AD1457" stroke-width="1.8"/>
+<text x="525" y="917" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="start" fill="#37474F">NEMA-17</text>
+<rect x="717" y="904" width="24" height="16" rx="4" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.8"/>
+<text x="749" y="917" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="start" fill="#37474F">ESP32-WROOM-32</text>
+<rect x="941" y="904" width="24" height="16" rx="4" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.8"/>
+<text x="973" y="917" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="start" fill="#37474F">MAX4466</text>
+<rect x="1165" y="904" width="24" height="16" rx="4" fill="#ECEFF1" stroke="#455A64" stroke-width="1.8"/>
+<text x="1197" y="917" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="start" fill="#37474F">OLED / Botón</text>
+<rect x="1389" y="904" width="24" height="16" rx="4" fill="#FAFAFA" stroke="#78909C" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="1421" y="917" font-family="DejaVu Sans" font-size="12" font-weight="normal" text-anchor="start" fill="#37474F">Pendiente EV Final</text>
+</svg>
